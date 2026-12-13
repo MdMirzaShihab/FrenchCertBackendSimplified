@@ -11,7 +11,10 @@ dotenv.config();
 // Connect to MongoDB Atlas
 mongoose.connect(MONGO_URI)
 .then(() => console.log('MongoDB Connected'))
-.catch(err => console.error('MongoDB connection error:', err));
+.catch(err => {
+  console.error('MongoDB connection error:', err);
+  process.exit(1); // mongoose never retries the first connection; let the host restart us
+});
 
 // Start Server
 const PORT = process.env.PORT || 5000;
