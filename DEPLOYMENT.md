@@ -73,10 +73,14 @@ After a few days without problems, suspend and then delete the Render service. T
 
 ### Updating the backend later
 
-Pushing to GitHub does not deploy. After pushing to `main`, run this on the server:
+Pushing to `main` deploys automatically: `.github/workflows/deploy.yml` connects over SSH, pulls `main` and runs `deploy/deploy.sh`. The result is in the repo's **Actions** tab, where **Run workflow** deploys again without a push.
+
+The workflow uses the `DEPLOY_SSH_KEY` repository secret. The matching line in `~/.ssh/authorized_keys` on the server limits that key to this one command. If the server or its static IP is replaced, update the address and host key in the workflow and add the key line to the new server.
+
+To deploy by hand, run this on the server:
 
 ```
-cd /srv/frenchcert-api && git pull --ff-only && npm ci --omit=dev && sudo systemctl restart frenchcert-api
+cd /srv/frenchcert-api && git pull --ff-only && bash deploy/deploy.sh
 ```
 
 ### Troubleshooting
